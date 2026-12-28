@@ -1,0 +1,13 @@
+name: Build FoxOS
+on: workflow_dispatch
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --privileged -v "$PWD":/w -w /w debian:trixie bash build-foxos-iso.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foxos-iso
+          path: foxos.iso
+          compression-level: 0
